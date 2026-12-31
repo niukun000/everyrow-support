@@ -94,7 +94,7 @@ function show(kind, designs, counts, motifs) {
     element("p", [design.kind, design.maker && "by " + design.maker].filter(Boolean).join(" "), text, "soft");
     if (design.about) element("p", design.about, text);
     if (design.source) element("a", "Where it's from", element("p", "", text)).href = design.source;
-    if (counts.has(design.file)) element("p", count(design) === 1 ? "1 download" : count(design).toLocaleString("en") + " downloads", text, "soft");
+    if (count(design)) element("p", count(design) === 1 ? "1 download" : count(design).toLocaleString("en") + " downloads", text, "soft");
     const parts = motifs.filter(motif => design.motifs?.includes(motif.file));
     if (parts.length) {
       element("p", "Its motifs", text, "soft");
