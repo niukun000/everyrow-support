@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everyrow Community Designs</title>
+<meta name="description" content="Knitting and crochet designs made in Everyrow, free to download and make.">
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--card:#fff;--ink:#1d2524;--soft:#5b6665;--line:#dfe2de;--link:#17626c;--button:#1f6f78}
+@media(prefers-color-scheme:dark){:root{--bg:#141918;--card:#1c2322;--ink:#eef1ef;--soft:#a5b0ae;--line:#2e3735;--link:#7cc5cf}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:60rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+.text{max-width:40rem}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem}h2{font-size:1.2rem;margin:2.25rem 0 .5rem}section h2{font-size:1.5rem;margin:2.5rem 0 0}
+p,ol{margin:.5rem 0}ol{padding-left:1.25rem}a{color:var(--link)}.soft{color:var(--soft)}
+.designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.25rem;margin:1rem 0 0;padding:0;list-style:none}
+.designs li{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.designs img{display:block;width:100%;aspect-ratio:27/32;object-fit:cover;background:#f2f2f7}
+.designs div{display:flex;flex-direction:column;flex:1;padding:1rem}
+.designs h3{font-size:1.2rem;margin:0;overflow-wrap:anywhere}.designs p{margin:.15rem 0;overflow-wrap:anywhere}
+.designs .get{margin-top:auto;padding-top:.75rem}
+.designs .parts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 0;padding:0;list-style:none}
+.designs .parts li{display:block;border:0;border-radius:0;background:none;overflow:visible}
+.designs .parts a{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .75rem 0 .35rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;text-decoration:none}
+.designs .parts img{width:2.1rem;height:2.1rem;border-radius:7px;object-position:top;aspect-ratio:1}
+.designs .get a{display:block;padding:.7rem 1rem;border-radius:999px;background:var(--button);color:#fff;font-weight:600;text-align:center;text-decoration:none}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<div class="text">
+<h1>Community Designs</h1>
+<p class="soft">Free to download, make and change in Everyrow. The most downloaded come first.</p>
+<p><a href="#pieces">Whole pieces</a> · <a href="#motifs">Motifs</a></p>
+</div>
+<section id="pieces">
+<h2>Whole Pieces</h2>
+<p class="soft">Hats, sweaters, scarves and blankets, ready to count. Each one already has its motifs in it. You can also get them on their own, for a piece of yours.</p>
+<ul class="designs"></ul>
+</section>
+<section id="motifs">
+<h2>Motifs</h2>
+<p class="soft">Small pictures to put on a piece of your own.</p>
+<ul class="designs"></ul>
+</section>
+<noscript><p>Turn on JavaScript to see the designs.</p></noscript>
+<div class="text">
+<h2>How to open a design</h2>
+<ol>
+<li>On your iPhone or iPad, tap <strong>Download</strong>.</li>
+<li>Open the file from Safari's downloads, or from the Files app.</li>
+<li>Everyrow shows it. A whole piece goes to your projects, ready to count. A motif goes to your own motifs, and you find it with <strong>+</strong> when you design a piece.</li>
+</ol>
+<p>Everything can be changed in the app: colors, motifs, sections and size.</p>
+<h2>Add your own</h2>
+<p>Your design could be someone's next favorite project. In Everyrow, open your piece in 3D and tap <strong>Share</strong>. For a motif, save it and tap <strong>Share Motif</strong>. Then tap <strong>Submit</strong>. Tell us the name you'd like to see with it, or leave that out.</p>
+<p>A person reviews everything by hand, so it can take a while, and not everything is added. Please send only your own work, or tell us which free source it comes from. We can't take PDF patterns yet.</p>
+<p>To have a design taken down, or to report one, email <a href="mailto:pockeyback.support@gmail.com?subject=Everyrow%20community">pockeyback.support@gmail.com</a>.</p>
+</div>
+<footer><a href="./">Support</a> · <a href="privacy.html">Privacy Policy</a></footer>
+</main>
+<script>
+const project = "niukun000/everyrow-support";
+
+function element(name, text, parent, className) {
+  const item = document.createElement(name);
+  if (text) item.textContent = text;
+  if (className) item.className = className;
+  parent.append(item);
+  return item;
+}
+
+const download = file => "https://github.com/" + project + "/releases/download/designs/" + encodeURIComponent(file);
+
+function picture(design, parent) {
+  const image = element("img", "", parent);
+  image.src = "designs/" + encodeURIComponent(design.picture);
+  image.alt = "";
+  image.loading = "lazy";
+}
+
+// Pieces and motifs each have a list and a ranking of their own.
+function show(kind, designs, counts, motifs) {
+  const list = document.querySelector("#" + kind + " .designs");
+  const count = design => counts.get(design.file) ?? 0;
+  list.replaceChildren();
+  if (!designs.length) element("p", "Nothing here yet. Yours could be the first!", list);
+  for (const design of [...designs].sort((a, b) => count(b) - count(a))) {
+    const card = element("li", "", list);
+    picture(design, card);
+    const text = element("div", "", card);
+    element("h3", design.name, text);
+    element("p", [design.kind, design.maker && "by " + design.maker].filter(Boolean).join(" "), text, "soft");
+    if (design.about) element("p", design.about, text);
+    if (design.source) element("a", "Where it's from", element("p", "", text)).href = design.source;
+    if (counts.has(design.file)) element("p", count(design) === 1 ? "1 download" : count(design).toLocaleString("en") + " downloads", text, "soft");
+    const parts = motifs.filter(motif => design.motifs?.includes(motif.file));
+    if (parts.length) {
+      element("p", "Its motifs", text, "soft");
+      const row = element("ul", "", text, "parts");
+      for (const motif of parts) {
+        const part = element("a", "", element("li", "", row));
+        picture(motif, part);
+        element("span", motif.name, part);
+        part.href = download(motif.file);
+        part.setAttribute("aria-label", "Download the motif " + motif.name);
+      }
+    }
+    const link = element("a", "Download", element("p", "", text, "get"));
+    link.href = download(design.file);
+    link.setAttribute("aria-label", "Download " + design.name);
+  }
+}
+
+async function load() {
+  const answer = await fetch("designs/designs.json");
+  if (!answer.ok) throw new Error(answer.status);
+  const designs = await answer.json();
+  const showAll = counts => ["pieces", "motifs"].forEach(kind => show(kind, designs[kind], counts, designs.motifs));
+  showAll(new Map());
+  // GitHub counts the downloads. Without its answer the designs stay in their usual order.
+  const release = await fetch("https://api.github.com/repos/" + project + "/releases/tags/designs");
+  if (release.ok) showAll(new Map((await release.json()).assets.map(asset => [asset.name, asset.download_count])));
+}
+
+load().catch(() => {
+  for (const list of document.querySelectorAll(".designs:empty")) element("p", "This couldn't be loaded. Please try again later.", list);
+});
+</script>
+</body>
+</html>

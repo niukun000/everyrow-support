@@ -1,0 +1,195 @@
+{
+  "pieces": [
+    {
+      "name": "Woodland Blanket",
+      "kind": "Crochet blanket",
+      "maker": "Everyrow",
+      "about": "Fox, reindeer, mushroom and strawberry in 16 squares. 80 × 88 stitches.",
+      "file": "woodland-blanket.everyrow",
+      "picture": "woodland-blanket.png",
+      "motifs": [
+        "fox.everyrow",
+        "mushroom.everyrow",
+        "strawberry.everyrow",
+        "reindeer.everyrow"
+      ]
+    },
+    {
+      "name": "Reindeer Sweater",
+      "kind": "Knitted sweater",
+      "maker": "Everyrow",
+      "about": "Two bands of reindeer, and the lilies in berry red.",
+      "file": "reindeer-sweater.everyrow",
+      "picture": "reindeer-sweater.png",
+      "motifs": [
+        "reindeer.everyrow",
+        "diamond-lilies.everyrow"
+      ]
+    },
+    {
+      "name": "Strawberry Hat",
+      "kind": "Knitted hat",
+      "maker": "Everyrow",
+      "about": "Four big strawberries, and a folded brim full of seeds.",
+      "file": "strawberry-hat.everyrow",
+      "picture": "strawberry-hat.png",
+      "motifs": [
+        "strawberry.everyrow",
+        "berry-seeds.everyrow"
+      ]
+    },
+    {
+      "name": "Crown Edge Hat",
+      "kind": "Knitted hat",
+      "maker": "Everyrow",
+      "about": "Two patterns from a book printed in 1604, in blue and gold.",
+      "file": "crown-edge-hat.everyrow",
+      "picture": "crown-edge-hat.png",
+      "motifs": [
+        "crown-edge.everyrow",
+        "diamond-lilies.everyrow"
+      ]
+    },
+    {
+      "name": "Spring Garden Blanket",
+      "kind": "Crochet blanket",
+      "maker": "Everyrow",
+      "about": "Tulips, bees and daisies. 80 × 80 stitches.",
+      "file": "spring-garden-blanket.everyrow",
+      "picture": "spring-garden-blanket.png",
+      "motifs": [
+        "tulip.everyrow",
+        "bee.everyrow",
+        "daisy.everyrow"
+      ]
+    },
+    {
+      "name": "Counting Sheep Blanket",
+      "kind": "Crochet blanket",
+      "maker": "Everyrow",
+      "about": "Sheep by day and by night, for a baby. 88 × 80 stitches.",
+      "file": "counting-sheep-blanket.everyrow",
+      "picture": "counting-sheep-blanket.png",
+      "motifs": [
+        "sheep.everyrow"
+      ]
+    },
+    {
+      "name": "Rose Lattice Scarf",
+      "kind": "Knitted scarf",
+      "maker": "Everyrow",
+      "about": "A pattern from 1604 that repeats from end to end. 28 stitches wide.",
+      "file": "rose-lattice-scarf.everyrow",
+      "picture": "rose-lattice-scarf.png",
+      "motifs": [
+        "rose-lattice.everyrow"
+      ]
+    },
+    {
+      "name": "Mia's Hat",
+      "kind": "Knitted hat",
+      "maker": "Everyrow",
+      "about": "Hearts all around, and a name on the folded brim. Change it to yours. The heart comes with the app.",
+      "file": "mias-hat.everyrow",
+      "picture": "mias-hat.png"
+    }
+  ],
+  "motifs": [
+    {
+      "name": "Fox",
+      "kind": "17 × 18",
+      "maker": "hdst",
+      "about": "A free drawing (CC0), turned into stitches.",
+      "file": "fox.everyrow",
+      "picture": "fox.png",
+      "source": "https://opengameart.org/node/107604"
+    },
+    {
+      "name": "Bee",
+      "kind": "17 × 16",
+      "maker": "hdst",
+      "about": "A free drawing (CC0), turned into stitches.",
+      "file": "bee.everyrow",
+      "picture": "bee.png",
+      "source": "https://opengameart.org/node/107604"
+    },
+    {
+      "name": "Strawberry",
+      "kind": "15 × 18",
+      "maker": "Everyrow",
+      "file": "strawberry.everyrow",
+      "picture": "strawberry.png"
+    },
+    {
+      "name": "Reindeer",
+      "kind": "20 × 21",
+      "maker": "Everyrow",
+      "about": "Two colors, so it's easy to knit.",
+      "file": "reindeer.everyrow",
+      "picture": "reindeer.png"
+    },
+    {
+      "name": "Mushroom",
+      "kind": "16 × 16",
+      "maker": "Everyrow",
+      "file": "mushroom.everyrow",
+      "picture": "mushroom.png"
+    },
+    {
+      "name": "Daisy",
+      "kind": "19 × 19",
+      "maker": "Everyrow",
+      "file": "daisy.everyrow",
+      "picture": "daisy.png"
+    },
+    {
+      "name": "Tulip",
+      "kind": "15 × 20",
+      "maker": "Everyrow",
+      "file": "tulip.everyrow",
+      "picture": "tulip.png"
+    },
+    {
+      "name": "Sheep",
+      "kind": "21 × 16",
+      "maker": "Everyrow",
+      "file": "sheep.everyrow",
+      "picture": "sheep.png"
+    },
+    {
+      "name": "Rose Lattice",
+      "kind": "14 × 14",
+      "maker": "Johann Sibmacher, 1604",
+      "about": "Repeats. From an old pattern book.",
+      "file": "rose-lattice.everyrow",
+      "picture": "rose-lattice.png",
+      "source": "https://www.metmuseum.org/art/collection/search/682144"
+    },
+    {
+      "name": "Diamond Lilies",
+      "kind": "10 × 10",
+      "maker": "Johann Sibmacher, 1604",
+      "about": "Repeats. From an old pattern book.",
+      "file": "diamond-lilies.everyrow",
+      "picture": "diamond-lilies.png",
+      "source": "https://www.metmuseum.org/art/collection/search/682144"
+    },
+    {
+      "name": "Crown Edge",
+      "kind": "18 × 20",
+      "maker": "Johann Sibmacher, 1604",
+      "about": "Repeats. An edging from an old pattern book.",
+      "file": "crown-edge.everyrow",
+      "picture": "crown-edge.png",
+      "source": "https://www.metmuseum.org/art/collection/search/682145"
+    },
+    {
+      "name": "Berry Seeds",
+      "kind": "6 × 6",
+      "maker": "Everyrow",
+      "about": "Repeats. Made for the brim of the Strawberry Hat.",
+      "file": "berry-seeds.everyrow",
+      "picture": "berry-seeds.png"
+    }
+  ]
+}
