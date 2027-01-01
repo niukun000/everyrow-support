@@ -9,21 +9,30 @@
 :root{color-scheme:light dark;--bg:#fbfaf7;--card:#fff;--ink:#1d2524;--soft:#5b6665;--line:#dfe2de;--link:#17626c;--button:#1f6f78}
 @media(prefers-color-scheme:dark){:root{--bg:#141918;--card:#1c2322;--ink:#eef1ef;--soft:#a5b0ae;--line:#2e3735;--link:#7cc5cf}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:60rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+main{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 4rem}
 .text{max-width:40rem}
 h1{font-size:2rem;line-height:1.2;margin:0 0 .5rem}h2{font-size:1.2rem;margin:2.25rem 0 .5rem}section h2{font-size:1.5rem;margin:2.5rem 0 0}
 p,ol{margin:.5rem 0}ol{padding-left:1.25rem}a{color:var(--link)}.soft{color:var(--soft)}
-.designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.25rem;margin:1rem 0 0;padding:0;list-style:none}
-.designs li{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.designs img{display:block;width:100%;aspect-ratio:27/32;object-fit:cover;background:#f2f2f7}
-.designs div{display:flex;flex-direction:column;flex:1;padding:1rem}
-.designs h3{font-size:1.2rem;margin:0;overflow-wrap:anywhere}.designs p{margin:.15rem 0;overflow-wrap:anywhere}
-.designs .get{margin-top:auto;padding-top:.75rem}
-.designs .parts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 0;padding:0;list-style:none}
-.designs .parts li{display:block;border:0;border-radius:0;background:none;overflow:visible}
-.designs .parts a{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .75rem 0 .35rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;text-decoration:none}
-.designs .parts img{width:2.1rem;height:2.1rem;border-radius:7px;object-position:top;aspect-ratio:1}
-.designs .get a{display:block;padding:.7rem 1rem;border-radius:999px;background:var(--button);color:#fff;font-weight:600;text-align:center;text-decoration:none}
+.tabs{display:flex;gap:.25rem;margin:1.25rem 0 .75rem;padding:.2rem;border-radius:12px;background:var(--line)}
+.tabs a{flex:1;padding:.5rem;border-radius:10px;color:inherit;font-weight:600;text-align:center;text-decoration:none}
+.tabs a[aria-current]{background:var(--card)}
+.designs{margin:.75rem 0 0;padding:0;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.designs li+li{border-top:1px solid var(--line)}
+.designs a{display:flex;align-items:center;gap:.9rem;padding:.7rem .9rem;color:inherit;text-decoration:none}
+.designs a::after{content:"";flex:none;width:.5rem;height:.5rem;margin-left:auto;border:solid var(--soft);border-width:2px 2px 0 0;rotate:45deg}
+.designs img{flex:none;width:4.75rem;height:4.75rem;border-radius:10px;background:#f2f2f7}
+.designs div{min-width:0;line-height:1.35;overflow-wrap:anywhere}.designs strong{display:block}
+.designs span{display:block;font-size:.9rem;color:var(--soft)}.designs>p{padding:.7rem .9rem}
+dialog{box-sizing:border-box;width:min(30rem,100%);max-height:100%;padding:1rem 1.25rem 1.5rem;border:0;border-radius:20px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog .close{display:block;margin:0 0 .5rem auto;padding:.5rem 1rem;border:0;border-radius:999px;background:var(--bg);color:var(--link);font:inherit;font-weight:600}
+dialog .large{display:block;width:min(100%,55vh);aspect-ratio:1;margin:0 auto;object-fit:cover;object-position:top;border-radius:14px;background:#f2f2f7}
+dialog h2{outline:0;margin:1rem 0 0;font-size:1.5rem}dialog p{margin:.25rem 0;overflow-wrap:anywhere}
+.parts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 0;padding:0;list-style:none}
+.parts a{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .75rem 0 .35rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;text-decoration:none}
+.parts img{width:2.1rem;height:2.1rem;border-radius:7px}
+.get{display:block;margin-top:1rem;padding:.75rem 1rem;border-radius:999px;background:var(--button);color:#fff;font-weight:600;text-align:center;text-decoration:none}
+.file{text-align:center;font-size:.95rem}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -32,25 +41,24 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 <div class="text">
 <h1>Community Designs</h1>
 <p class="soft">Free to download, make and change in Everyrow. The most downloaded come first.</p>
-<p><a href="#pieces">Whole pieces</a> · <a href="#motifs">Motifs</a></p>
+<nav class="tabs" aria-label="Designs"><a href="#pieces">Whole Pieces</a><a href="#motifs">Motifs</a></nav>
 </div>
-<section id="pieces">
-<h2>Whole Pieces</h2>
-<p class="soft">Hats, sweaters, scarves and blankets, ready to count. Each one already has its motifs in it. You can also get them on their own, for a piece of yours.</p>
+<section id="list-pieces">
+<p class="soft">Ready to count, with their motifs in them. All of it is yours to change.</p>
 <ul class="designs"></ul>
 </section>
-<section id="motifs">
-<h2>Motifs</h2>
+<section id="list-motifs" hidden>
 <p class="soft">Small pictures to put on a piece of your own.</p>
 <ul class="designs"></ul>
 </section>
+<dialog aria-labelledby="name"></dialog>
 <noscript><p>Turn on JavaScript to see the designs.</p></noscript>
 <div class="text">
 <h2>How to open a design</h2>
 <ol>
-<li>On your iPhone or iPad, tap <strong>Download</strong>.</li>
-<li>In Safari, tap the button next to the address, then <strong>Downloads</strong>, and then the file. You can also find it in the Files app, under Downloads.</li>
-<li>Everyrow shows it. A whole piece goes to your projects, ready to count. A motif goes to your own motifs, and you find it with <strong>+</strong> when you design a piece.</li>
+<li>On your iPhone or iPad, tap a design and then <strong>Download</strong>. Your browser asks if it may open Everyrow.</li>
+<li>Everyrow adds the design. A whole piece goes to your projects, ready to count. A motif goes to your own motifs, and you find it with <strong>+</strong> when you design a piece.</li>
+<li>You can also look around in the app: tap <strong>New Project</strong>, then <strong>Import from Community</strong>.</li>
 </ol>
 <p>Everything can be changed in the app: colors, motifs, sections and size.</p>
 <h2>Add your own</h2>
@@ -62,6 +70,12 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line)}
 </main>
 <script>
 const project = "niukun000/everyrow-support";
+const dialog = document.querySelector("dialog");
+// An iPad says that it is a Mac, but no Mac has a touch screen.
+const isMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
+let designs = { pieces: [], motifs: [] };
+let counts = new Map();
+let tab = "pieces";
 
 function element(name, text, parent, className) {
   const item = document.createElement(name);
@@ -71,57 +85,111 @@ function element(name, text, parent, className) {
   return item;
 }
 
-const download = file => "https://github.com/" + project + "/releases/download/designs/" + encodeURIComponent(file);
-
-function picture(design, parent) {
-  const image = element("img", "", parent);
-  image.src = "designs/" + encodeURIComponent(design.picture);
+function picture(address, parent, className) {
+  const image = element("img", "", parent, className);
+  image.src = address;
   image.alt = "";
-  image.loading = "lazy";
+  return image;
 }
 
+const small = design => "data:image/webp;base64," + design.small;
+const place = design => "#design-" + design.file.replace(".everyrow", "");
+const file = design => "https://github.com/" + project + "/releases/download/designs/" + encodeURIComponent(design.file);
+const count = design => counts.get(design.file) ?? 0;
+const downloads = design => count(design) === 1 ? "1 download" : count(design).toLocaleString("en") + " downloads";
+
 // Pieces and motifs each have a list and a ranking of their own.
-function show(kind, designs, counts, motifs) {
-  const list = document.querySelector("#" + kind + " .designs");
-  const count = design => counts.get(design.file) ?? 0;
+function showList(kind) {
+  const list = document.querySelector("#list-" + kind + " .designs");
   list.replaceChildren();
-  if (!designs.length) element("p", "Nothing here yet. Yours could be the first!", list);
-  for (const design of [...designs].sort((a, b) => count(b) - count(a))) {
-    const card = element("li", "", list);
-    picture(design, card);
+  if (!designs[kind].length) element("p", "Nothing here yet. Yours could be the first!", list);
+  for (const design of [...designs[kind]].sort((a, b) => count(b) - count(a))) {
+    const card = element("a", "", element("li", "", list));
+    card.href = place(design);
+    picture(small(design), card);
     const text = element("div", "", card);
-    element("h3", design.name, text);
-    element("p", [design.kind, design.maker && "by " + design.maker].filter(Boolean).join(" "), text, "soft");
-    if (design.about) element("p", design.about, text);
-    if (design.source) element("a", "Where it's from", element("p", "", text)).href = design.source;
-    if (count(design)) element("p", count(design) === 1 ? "1 download" : count(design).toLocaleString("en") + " downloads", text, "soft");
-    const parts = motifs.filter(motif => design.motifs?.includes(motif.file));
-    if (parts.length) {
-      element("p", "Its motifs", text, "soft");
-      const row = element("ul", "", text, "parts");
-      for (const motif of parts) {
-        const part = element("a", "", element("li", "", row));
-        picture(motif, part);
-        element("span", motif.name, part);
-        part.href = download(motif.file);
-        part.setAttribute("aria-label", "Download the motif " + motif.name);
-      }
-    }
-    const link = element("a", "Download", element("p", "", text, "get"));
-    link.href = download(design.file);
-    link.setAttribute("aria-label", "Download " + design.name);
+    element("strong", design.name, text);
+    element("span", design.about || design.kind, text);
+    if (count(design)) element("span", downloads(design), text);
   }
 }
 
+function showDesign(design) {
+  dialog.replaceChildren();
+  const close = element("button", "Close", dialog, "close");
+  close.onclick = leave;
+  // The small picture is there at once. The large one is loaded only for this design.
+  const large = picture(small(design), dialog, "large");
+  const whole = new Image();
+  whole.onload = () => { large.src = whole.src; };
+  whole.src = "designs/" + encodeURIComponent(design.picture);
+  const name = element("h2", design.name, dialog);
+  name.id = "name";
+  name.tabIndex = -1;
+  name.autofocus = true;
+  element("p", [design.kind, design.maker && "by " + design.maker].filter(Boolean).join(" "), dialog, "soft");
+  if (design.about) element("p", design.about, dialog);
+  if (design.source) element("a", "Where it's from", element("p", "", dialog)).href = design.source;
+  if (count(design)) element("p", downloads(design), dialog, "soft");
+  const parts = designs.motifs.filter(motif => design.motifs?.includes(motif.file));
+  if (parts.length) {
+    element("p", "Its motifs, already in it", dialog, "soft");
+    const row = element("ul", "", dialog, "parts");
+    for (const motif of parts) {
+      const part = element("a", "", element("li", "", row));
+      picture(small(motif), part);
+      element("span", motif.name, part);
+      part.href = place(motif);
+    }
+  }
+  const get = element("a", "Download", dialog, "get");
+  get.href = isMobile ? "everyrow://design/" + encodeURIComponent(design.file) : file(design);
+  get.setAttribute("aria-label", "Download " + design.name);
+  if (isMobile) element("a", "Nothing opens? Get the file", element("p", "", dialog, "file")).href = file(design);
+  dialog.scrollTop = 0;
+}
+
+// Each list and each design has its own address, so it can be linked to, and Back leads to the list.
+function follow() {
+  const design = [...designs.pieces, ...designs.motifs].find(design => place(design) === location.hash);
+  if (!dialog.open && design) tab = designs.motifs.includes(design) ? "motifs" : "pieces";
+  if (location.hash === "#pieces" || location.hash === "#motifs") tab = location.hash.slice(1);
+  for (const kind of ["pieces", "motifs"]) {
+    document.querySelector("#list-" + kind).hidden = kind !== tab;
+    const link = document.querySelector('.tabs a[href="#' + kind + '"]');
+    kind === tab ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current");
+  }
+  if (design) {
+    showDesign(design);
+    if (!dialog.open) dialog.showModal();
+  } else if (dialog.open) {
+    dialog.close();
+  }
+}
+
+function leave() {
+  history.replaceState(null, "", "#" + tab);
+  follow();
+}
+
+dialog.addEventListener("cancel", event => { event.preventDefault(); leave(); });
+dialog.addEventListener("click", event => { if (event.target === dialog) leave(); });
+addEventListener("hashchange", follow);
+follow();
+
 async function load() {
-  const answer = await fetch("designs/designs.json");
+  // The list and every small picture are one file.
+  const answer = await fetch("designs/community.json");
   if (!answer.ok) throw new Error(answer.status);
-  const designs = await answer.json();
-  const showAll = counts => ["pieces", "motifs"].forEach(kind => show(kind, designs[kind], counts, designs.motifs));
-  showAll(new Map());
+  designs = await answer.json();
+  const showAll = () => ["pieces", "motifs"].forEach(showList);
+  showAll();
+  follow();
   // GitHub counts the downloads. Without its answer the designs stay in their usual order.
   const release = await fetch("https://api.github.com/repos/" + project + "/releases/tags/designs");
-  if (release.ok) showAll(new Map((await release.json()).assets.map(asset => [asset.name, asset.download_count])));
+  if (!release.ok) return;
+  counts = new Map((await release.json()).assets.map(asset => [asset.name, asset.download_count]));
+  showAll();
 }
 
 load().catch(() => {
